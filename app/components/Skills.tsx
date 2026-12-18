@@ -41,9 +41,9 @@ export default function Skills() {
   return (
     <section id="skills">
       <div className="wrap">
-        <span className="label">03 / Skills</span>
-        <h2>Spec Sheet</h2>
-        <div className="specs">
+        <span className="label" data-reveal="left">03 / Skills</span>
+        <h2 data-reveal="left">Spec Sheet</h2>
+        <div className="specs" data-reveal-group>
           {specs.map((spec, i) => (
             <div key={spec.title} className="spec">
               <h3>

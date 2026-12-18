@@ -13,7 +13,7 @@ function Arrow() {
 export default function OffTheClock() {
   return (
     <div className="otc">
-      <div className="otc-head">
+      <div className="otc-head" data-reveal>
         <div>
           <span className="label">Off the Clock</span>
           <h3>Wrenches, Cards &amp; Code</h3>
@@ -31,7 +31,7 @@ export default function OffTheClock() {
         </div>
       </div>
 
-      <div className="cards3">
+      <div className="cards3" data-reveal-group>
         <article className="card">
           <div className="ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

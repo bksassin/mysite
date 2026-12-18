@@ -92,9 +92,9 @@ export default function Experience() {
   return (
     <section id="experience" className="alt">
       <div className="wrap">
-        <span className="label">02 / Experience</span>
-        <h2>The Road So Far</h2>
-        <div className="track">
+        <span className="label" data-reveal="left">02 / Experience</span>
+        <h2 data-reveal="left">The Road So Far</h2>
+        <div className="track" data-reveal-group>
           {jobs.map((job) => (
             <div key={job.title} className={job.current ? "job now" : "job"}>
               <span className="marker">{job.year}</span>

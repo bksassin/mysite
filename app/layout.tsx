@@ -29,7 +29,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased scroll-smooth`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased scroll-smooth`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Marks JS as available before first paint so scroll-reveal elements can start hidden without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-on')" }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <div className="garage">{children}</div>
       </body>

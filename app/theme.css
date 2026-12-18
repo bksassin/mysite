@@ -46,6 +46,7 @@
 .garage .links a { font: 600 14px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); transition: color .2s }
 .garage .links a:hover { color: #fff }
 .garage .nav .btn { padding: 10px 16px; font-size: 13px }
+.garage .resume-ico { display: none; width: 16px; height: 16px }
 
 /* HERO */
 .garage .hero { padding: 96px 0 110px; overflow: hidden; background: radial-gradient(ellipse at 80% 20%, rgba(var(--accent-rgb),.12), transparent 55%), var(--brushed), var(--bg) }
@@ -175,8 +176,15 @@
   .garage { font-size: 16px; padding-bottom: 76px }
   .garage [id] { scroll-margin-top: 62px }
   .garage .wrap { padding: 0 20px }
-  .garage .links { display: none }
-  .garage .nav .wrap { height: 56px }
+  .garage .nav .wrap { height: 56px; gap: 12px }
+  .garage .logo b { width: 34px; height: 32px; font-size: 16px }
+  .garage .links { flex: 1; min-width: 0; gap: 11px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch }
+  .garage .links::-webkit-scrollbar { display: none }
+  .garage .links a { font-size: 11px; letter-spacing: .05em; white-space: nowrap }
+  /* Resume collapses to an icon so the five links fit beside the BS mark */
+  .garage .nav .resume { padding: 8px 9px; flex: none }
+  .garage .nav .resume span { display: none }
+  .garage .nav .resume .resume-ico { display: block }
   .garage section { padding: 48px 0 }
   .garage .alt { padding: 68px 0; clip-path: polygon(0 18px, 100% 0, 100% calc(100% - 18px), 0 100%) }
   .garage h2 { margin-bottom: 20px }
@@ -216,4 +224,31 @@
   .garage .tabbar a:hover, .garage .tabbar a:focus, .garage .tabbar a:active { color: #fff }
   .garage .tabbar a:focus svg { color: var(--accent) }
   .garage .tabbar svg { width: 22px; height: 22px }
+}
+
+/* MOTION. html.reveal-on is set before first paint by the root layout and confirmed by Reveal.tsx;
+   without it (no JS) nothing below applies and every section is simply visible. */
+@keyframes garage-rise { from { opacity: 0; transform: translate3d(0, 26px, 0) } }
+@keyframes garage-fade { from { opacity: 0 } }
+html.reveal-on .garage .hero .wrap > * { animation: garage-rise .8s cubic-bezier(.2, .7, .2, 1) both }
+html.reveal-on .garage .hero .wrap > :nth-child(2) { animation-delay: .08s }
+html.reveal-on .garage .hero .wrap > :nth-child(3) { animation-delay: .16s }
+html.reveal-on .garage .hero .wrap > :nth-child(4) { animation-delay: .24s }
+html.reveal-on .garage .hero .wrap > :nth-child(5) { animation-delay: .32s }
+html.reveal-on .garage .hero .wrap > :nth-child(6) { animation-delay: .42s }
+html.reveal-on .garage .hero::before { animation: garage-fade 1.4s ease-out both }
+
+html.reveal-on .garage [data-reveal], html.reveal-on .garage [data-reveal-group] > * { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1) }
+html.reveal-on .garage [data-reveal="left"] { transform: translate3d(-36px, 0, 0) }
+html.reveal-on .garage [data-reveal="right"] { transform: translate3d(36px, 0, 0) }
+html.reveal-on .garage [data-reveal].is-in, html.reveal-on .garage [data-reveal-group].is-in > * { opacity: 1; transform: none }
+html.reveal-on .garage [data-reveal-group] > :nth-child(2) { transition-delay: .1s }
+html.reveal-on .garage [data-reveal-group] > :nth-child(3) { transition-delay: .2s }
+html.reveal-on .garage [data-reveal-group] > :nth-child(4) { transition-delay: .3s }
+html.reveal-on .garage [data-reveal-group] > :nth-child(5) { transition-delay: .4s }
+html.reveal-on .garage [data-reveal-group] > :nth-child(n+6) { transition-delay: .5s }
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-on .garage .hero .wrap > *, html.reveal-on .garage .hero::before { animation: none }
+  html.reveal-on .garage [data-reveal], html.reveal-on .garage [data-reveal-group] > * { opacity: 1; transform: none; transition: none }
 }

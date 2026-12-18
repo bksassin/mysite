@@ -41,8 +41,8 @@ export default function Nav() {
     <>
       <header className="nav">
         <div className="wrap">
-          <a href="#top" className="logo">
-            <b>BS</b>SASSIN
+          <a href="#top" className="logo" aria-label="Brandon Sassin, back to top">
+            <b>BS</b>
           </a>
           <nav className="links">
             {sections.map((s) => (
@@ -51,8 +51,11 @@ export default function Nav() {
               </a>
             ))}
           </nav>
-          <a href={RESUME_HREF} download={RESUME_NAME} className="btn red">
-            Resume
+          <a href={RESUME_HREF} download={RESUME_NAME} className="btn red resume" aria-label="Download resume (PDF)">
+            <svg className="resume-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            <span>Resume</span>
           </a>
         </div>
       </header>

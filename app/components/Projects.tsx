@@ -31,10 +31,10 @@ export default function Projects() {
   return (
     <section id="projects" className="alt">
       <div className="wrap">
-        <span className="label">04 / Projects</span>
-        <h2>In the Shop</h2>
+        <span className="label" data-reveal="left">04 / Projects</span>
+        <h2 data-reveal="left">In the Shop</h2>
 
-        <article className="feat">
+        <article className="feat" data-reveal>
           <div className="shot">
             <Image
               src="/projects/ai-hq-overview.png"
@@ -72,7 +72,7 @@ export default function Projects() {
           </div>
         </article>
 
-        <div className="duo">
+        <div className="duo" data-reveal-group>
           {tools.map((tool) => (
             <article key={tool.title} className="tool">
               <span className="live">● LIVE ON VERCEL</span>

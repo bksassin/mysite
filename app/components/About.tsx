@@ -21,9 +21,9 @@ export default function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <span className="label">01 / About</span>
-        <h2>Who Am I?</h2>
-        <div className="about-grid">
+        <span className="label" data-reveal="left">01 / About</span>
+        <h2 data-reveal="left">Who Am I?</h2>
+        <div className="about-grid" data-reveal-group>
           <div>
             <p>
               Born and raised in Virginia Beach, Virginia. I got into the tech world around 2016 and now have{" "}

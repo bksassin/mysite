@@ -3,10 +3,10 @@ import { RESUME_HREF, RESUME_NAME, sections } from "./Nav";
 export default function Footer() {
   return (
     <footer id="connect" className="connect">
-      <div className="wrap">
+      <div className="wrap" data-reveal-group>
         <div>
-          <span className="label">05 / Connect</span>
-          <h2>Find Me Online</h2>
+          <span className="label" data-reveal="left">05 / Connect</span>
+          <h2 data-reveal="left">Find Me Online</h2>
           <p>
             I&apos;m happily employed at DealerOn and not looking, but always glad to connect. Reach out on LinkedIn or
             take a look at my resume.
