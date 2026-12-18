@@ -10,6 +10,18 @@ const aiHq = {
   tech: ["TypeScript", "React", "Node.js", "Express", "SQLite", "Claude Agent SDK", "Ollama"],
 };
 
+const whoDey = {
+  href: "https://whodey-tracker.web.app/",
+  features: [
+    "Next-game countdown with kickoff time, stadium, and broadcast network",
+    "Where to watch: a ZIP code or your location picks the TV market and local station, plus radio",
+    "Live game tracker that refreshes about every 20 seconds while the app is open",
+    "AFC North standings, full schedule, last-five results, and news from ESPN and Bengals.com",
+    "Works offline: schedules, standings, and news are cached on your device",
+  ],
+  tech: ["React", "Vite", "PWA", "Firebase Hosting", "ESPN & nflverse data"],
+};
+
 const tools = [
   {
     title: "JWT Debugger & Secret Inspector Pro",
@@ -69,6 +81,50 @@ export default function Projects() {
               ))}
             </div>
             <p className="note">{"// Not public yet. It runs locally on my machine. Happy to demo it live."}</p>
+          </div>
+        </article>
+
+        <article className="feat" data-reveal>
+          <div className="shot">
+            <Image
+              src="/projects/whodey-tracker.png"
+              width={1600}
+              height={1000}
+              alt="Who Dey Tracker home screen: next-game countdown against Carolina, where-to-watch card, 9-4 record, AFC North standings, and a news feed"
+              sizes="(max-width: 960px) 100vw, 640px"
+            />
+          </div>
+          <div className="feat-body">
+            <span className="status">
+              <i />
+              Live · Free and ad-free
+            </span>
+            <h3>Who Dey Tracker</h3>
+            <div className="co">Bengals Game Day Companion</div>
+            <p>
+              A fan-built Cincinnati Bengals companion app. One screen answers the game-day questions: when is kickoff,
+              what channel is it on where I live, what is the score right now, and where do we stand in the division.
+              Independent and unofficial, with all original graphics. The tiger in the corner of this site is its mascot.
+            </p>
+            <ul className="checks">
+              {whoDey.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+            <div className="tags">
+              {whoDey.tech.map((t) => (
+                <span key={t} className="tag">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <a href={whoDey.href} className="btn red" target="_blank" rel="noopener noreferrer">
+              Open Who Dey Tracker
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <p className="note">{"// Independent fan app. Not affiliated with the Cincinnati Bengals or the NFL."}</p>
           </div>
         </article>
 

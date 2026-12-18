@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./theme.css";
+import "./components/whodey.css";
 
 const display = Barlow_Condensed({
   variable: "--font-display",

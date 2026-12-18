@@ -1,0 +1,202 @@
+/* Who Dey floating tiger mascot */
+.garage .whodey {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 45;
+  width: 64px;
+  height: 64px;
+  display: block;
+  border-radius: 50%;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.garage .whodey-float {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+  animation: wd-bob 3.2s ease-in-out infinite;
+}
+
+.garage .whodey-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.garage .whodey .wd-head,
+.garage .whodey .wd-ear,
+.garage .whodey .wd-eye,
+.garage .whodey .wd-pupil,
+.garage .whodey .wd-jaw,
+.garage .whodey .wd-grin,
+.garage .whodey .wd-brow {
+  transform-box: fill-box;
+}
+
+.garage .whodey .wd-head {
+  transform-origin: 50% 85%;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.garage .whodey .wd-ear-l {
+  transform-origin: 80% 90%;
+  animation: wd-ear-l 5.3s ease-in-out infinite;
+}
+.garage .whodey .wd-ear-r {
+  transform-origin: 20% 90%;
+  animation: wd-ear-r 7.1s ease-in-out infinite 1.4s;
+}
+
+.garage .whodey .wd-eye {
+  transform-origin: 50% 50%;
+  animation: wd-blink 4.2s ease-in-out infinite;
+}
+
+.garage .whodey .wd-pupil {
+  transform-origin: 50% 50%;
+  animation: wd-glance 6.5s ease-in-out infinite;
+}
+
+.garage .whodey .wd-brow {
+  transform-origin: 50% 50%;
+  transition: transform 180ms ease;
+}
+
+/* Open mouth hidden at rest; closed grin visible */
+.garage .whodey .wd-jaw {
+  transform-origin: 50% 0%;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 120ms ease;
+}
+.garage .whodey .wd-grin {
+  transition: opacity 120ms ease;
+}
+
+/* Speech bubble */
+.garage .whodey-bubble {
+  position: absolute;
+  right: 62%;
+  bottom: 88%;
+  padding: 5px 10px 4px;
+  border-radius: 8px;
+  background: #fb4f14;
+  border: 2px solid #111;
+  color: #111;
+  font-family: var(--display), "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+  transform-origin: 100% 100%;
+  transition: transform 180ms cubic-bezier(0.34, 1.7, 0.64, 1), opacity 120ms ease;
+}
+.garage .whodey-bubble::before,
+.garage .whodey-bubble::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+.garage .whodey-bubble::before {
+  bottom: -11px;
+  border-width: 9px 0 0 11px;
+  border-color: #111 transparent transparent transparent;
+}
+.garage .whodey-bubble::after {
+  right: 8px;
+  bottom: -6px;
+  border-width: 6px 0 0 7px;
+  border-color: #fb4f14 transparent transparent transparent;
+}
+
+/* Hover / focus */
+.garage .whodey:hover .wd-head,
+.garage .whodey:focus-visible .wd-head {
+  transform: rotate(-8deg);
+}
+.garage .whodey:hover .wd-jaw,
+.garage .whodey:focus-visible .wd-jaw {
+  transform: scaleY(1);
+  opacity: 1;
+}
+.garage .whodey:hover .wd-grin,
+.garage .whodey:focus-visible .wd-grin {
+  opacity: 0;
+}
+.garage .whodey:hover .wd-brow,
+.garage .whodey:focus-visible .wd-brow {
+  transform: translateY(-2px);
+}
+.garage .whodey:hover .whodey-bubble,
+.garage .whodey:focus-visible .whodey-bubble {
+  opacity: 1;
+  transform: scale(1);
+}
+.garage .whodey:focus-visible {
+  box-shadow: 0 0 0 2px #121417, 0 0 0 4px #fb4f14, 0 0 14px 2px rgba(251, 79, 20, 0.45);
+}
+
+@keyframes wd-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes wd-blink {
+  0%, 44%, 50%, 100% { transform: scaleY(1); }
+  47% { transform: scaleY(0.1); }
+}
+@keyframes wd-glance {
+  0%, 18%, 100% { transform: translateX(0); }
+  28%, 42% { transform: translateX(-1.6px); }
+  58%, 72% { transform: translateX(1.6px); }
+  82% { transform: translateX(0); }
+}
+@keyframes wd-ear-l {
+  0%, 84%, 100% { transform: rotate(0); }
+  87% { transform: rotate(-9deg); }
+  90% { transform: rotate(4deg); }
+  93% { transform: rotate(-6deg); }
+}
+@keyframes wd-ear-r {
+  0%, 84%, 100% { transform: rotate(0); }
+  87% { transform: rotate(9deg); }
+  90% { transform: rotate(-4deg); }
+  93% { transform: rotate(6deg); }
+}
+
+@media (max-width: 720px) {
+  .garage .whodey {
+    right: 12px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garage .whodey-float,
+  .garage .whodey .wd-ear,
+  .garage .whodey .wd-eye,
+  .garage .whodey .wd-pupil {
+    animation: none;
+  }
+  .garage .whodey .wd-head,
+  .garage .whodey .wd-jaw,
+  .garage .whodey .wd-grin,
+  .garage .whodey .wd-brow,
+  .garage .whodey-bubble {
+    transition: none;
+  }
+}

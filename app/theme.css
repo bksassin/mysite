@@ -141,6 +141,7 @@
 .garage .checks { display: grid; gap: 7px; margin: 16px 0 }
 .garage .checks li { position: relative; padding-left: 22px; font-size: 15px }
 .garage .checks li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border: 2px solid var(--accent); transform: rotate(45deg) }
+.garage .feat-body > .btn { margin-top: 18px }
 .garage .feat-body .note { font: 500 13px/1.5 var(--mono); color: var(--dim); border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px }
 .garage .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
 .garage .tool { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 26px }
