@@ -41,3 +41,10 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Deploying
+
+The site is a static export (`next.config.ts` sets `output: "export"`) hosted on Firebase Hosting, project `bsassin-port`, serving brandonsassin.com.
+
+- **Automatic:** every push to `main` runs `.github/workflows/firebase-hosting-merge.yml`, which builds and deploys to the live channel. Pull requests get a temporary preview URL from `firebase-hosting-pull-request.yml`.
+- **Manual:** `npm run build` then `firebase deploy --only hosting` (needs the Firebase CLI logged in).
+- The deploy credential is the repo secret `FIREBASE_SERVICE_ACCOUNT_BSASSIN_PORT`, created by `firebase init hosting:github`.
