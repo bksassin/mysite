@@ -1,19 +1,21 @@
-import { RESUME_HREF, RESUME_NAME } from "./links";
+import { OPEN_TO_WORK, RESUME_HREF, RESUME_NAME } from "./links";
 const LINKEDIN = "https://www.linkedin.com/in/brandon-sassin-163090188/";
 
 const gauges = [
   { label: "Location", value: "Chesapeake, VA" },
   { label: "Expertise", value: "Support Development" },
-  { label: "Current Role", value: "CXS @ DealerOn" },
+  {
+    label: "Current Role",
+    value: "CXS @ DealerOn",
+    status: OPEN_TO_WORK ? "Open to new roles" : "Not looking",
+    open: OPEN_TO_WORK,
+  },
 ];
 
 export default function Hero() {
   return (
     <section className="hero">
       <div className="wrap">
-        <span className="plate">
-          <i>VA</i>Customer Experience Specialist @ DealerOn
-        </span>
         <h1>
           Brandon<span>Sassin</span>
         </h1>
@@ -44,6 +46,7 @@ export default function Hero() {
             <div key={g.label} className="gauge">
               <small>{g.label}</small>
               <div>{g.value}</div>
+              {"status" in g && <em className={g.open ? "open" : undefined}>{g.status}</em>}
             </div>
           ))}
         </div>

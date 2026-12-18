@@ -1,4 +1,4 @@
-import { RESUME_HREF, RESUME_NAME, sections } from "./links";
+import { OPEN_TO_WORK, RESUME_HREF, RESUME_NAME, sections } from "./links";
 
 export default function Footer() {
   return (
@@ -8,8 +8,9 @@ export default function Footer() {
           <span className="label" data-reveal="left">05 / Connect</span>
           <h2 data-reveal="left">Find Me Online</h2>
           <p>
-            I&apos;m happily employed at DealerOn and not looking, but always glad to connect. Reach out on LinkedIn or
-            take a look at my resume.
+            {OPEN_TO_WORK
+              ? "I'm open to a new role. Reach out on LinkedIn or take a look at my resume."
+              : "I'm happily employed at DealerOn and not looking, but always glad to connect. Reach out on LinkedIn or take a look at my resume."}
           </p>
         </div>
         <div className="btns">

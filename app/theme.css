@@ -52,8 +52,6 @@
 .garage .hero { padding: 96px 0 110px; overflow: hidden; background: radial-gradient(ellipse at 80% 20%, rgba(var(--accent-rgb),.12), transparent 55%), var(--brushed), var(--bg) }
 .garage .hero::before { content: ""; position: absolute; top: -10%; right: 14%; width: 46px; height: 130%; background: var(--accent); transform: skewX(-24deg); opacity: .9; box-shadow: 70px 0 0 -12px rgba(var(--accent-rgb),.35) }
 .garage .hero .wrap { position: relative }
-.garage .plate { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(#f1f2f4, #cfd2d8); color: #15171a; border: 3px solid #15171a; outline: 2px solid #8a9099; border-radius: 8px; padding: 8px 16px; font: 700 15px/1.1 var(--display); letter-spacing: .12em; text-transform: uppercase }
-.garage .plate i { font: 700 11px/1 var(--mono); font-style: normal; background: #15171a; color: #f1f2f4; padding: 5px 6px; border-radius: 3px; letter-spacing: .05em }
 .garage .hero h1 { font: 800 clamp(72px, 13vw, 184px)/.84 var(--display); text-transform: uppercase; color: #fff; letter-spacing: -.01em; margin: 28px 0 18px }
 .garage .hero h1 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--accent) }
 .garage .tagline { font: 600 clamp(22px, 2.6vw, 30px)/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--text) }
@@ -62,6 +60,10 @@
 .garage .gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; max-width: 860px }
 .garage .gauge { position: relative; background: radial-gradient(circle at 50% 0, #2c2f36, #17181c); border: 2px solid #3b3f47; border-radius: 16px; padding: 18px 20px 16px; box-shadow: inset 0 0 0 4px #111215, inset 0 8px 22px rgba(0,0,0,.6), 0 6px 20px rgba(0,0,0,.35) }
 .garage .gauge::before { content: ""; position: absolute; top: 12px; right: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent) }
+.garage .gauge em { display: flex; align-items: center; gap: 7px; margin-top: 10px; font: 600 11px/1 var(--display); font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--muted) }
+.garage .gauge em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dim) }
+.garage .gauge em.open { color: var(--live) }
+.garage .gauge em.open::before { background: var(--live); box-shadow: 0 0 8px var(--live) }
 .garage .gauge small { font: 600 11px/1 var(--display); letter-spacing: .3em; color: var(--dim); text-transform: uppercase }
 .garage .gauge div { font: 700 19px/1.2 var(--mono); color: #fff; margin-top: 10px; background: #0c0d0f; border: 1px solid #2a2d33; border-radius: 6px; padding: 9px 12px; letter-spacing: .02em }
 
@@ -205,9 +207,9 @@
   .garage .hero::before { width: 26px; right: -2%; box-shadow: 40px 0 0 -8px rgba(var(--accent-rgb),.35) }
   .garage .hero h1 { margin-top: 24px }
   .garage .hero h1 span { -webkit-text-stroke: 1.5px var(--accent) }
-  .garage .plate { font-size: 12px; padding: 7px 12px; letter-spacing: .08em }
   .garage .gauges { grid-template-columns: 1fr; gap: 10px; margin-top: 34px }
-  .garage .gauge { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px }
+  .garage .gauge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px }
+  .garage .gauge em { flex-basis: 100%; margin-top: -2px; justify-content: flex-end }
   .garage .gauge::before { display: none }
   .garage .gauge div { margin: 0; font-size: 14px; padding: 7px 10px }
   .garage .cta .btn { flex: 1; justify-content: center }
