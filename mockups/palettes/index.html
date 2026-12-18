@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage theme: accent palette options</title>
+<style>
+  :root{color-scheme:dark} body{margin:0;font-family:system-ui,sans-serif;background:#0b0d12;color:#e6e8ee}
+  header{padding:28px 24px 8px;max-width:1500px;margin:0 auto} h1{margin:0 0 6px;font-size:26px} header p{color:#9aa3b2;margin:0}
+  main{max-width:1500px;margin:0 auto;padding:16px 24px 64px;display:grid;gap:32px}
+  section{border:1px solid #262b36;border-radius:14px;padding:18px;background:#10131a}
+  .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .head h2{margin:0;font-size:19px;display:flex;align-items:center;gap:10px} .sw{width:18px;height:18px;border-radius:50%;display:inline-block}
+  .head span{color:#9aa3b2;font-size:14px} .head a{color:#7dd3fc;text-decoration:none;font-weight:600}
+  .shots{display:grid;grid-template-columns:3fr 1fr;gap:14px;align-items:start}
+  figcaption{color:#9aa3b2;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em} figure{margin:0}
+  .frame{border:1px solid #2b313d;border-radius:10px;overflow:auto;max-height:760px;background:#000} .frame img{display:block;width:100%;height:auto}
+  @media(max-width:900px){.shots{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Garage theme: accent palette options</h1><p>Same layout, different accent and neutral tones. Open the live page and use the floating palette switcher (bottom left) to flip between them in place.</p></header>
+<main>
+<section><div class="head"><h2><i class="sw" style="background:#ff7a1a"></i>Signal Orange</h2><span>Your favorite color. Warm charcoal neutrals, cream text, dark text on orange buttons.</span><a href="http://localhost:3100/garage?palette=orange" target="_blank">Open live ↗</a></div>
+<div class="shots"><figure><figcaption>Desktop</figcaption><div class="frame"><img src="orange-desktop-full.png" alt=""></div></figure><figure><figcaption>Mobile</figcaption><div class="frame"><img src="orange-mobile-full.png" alt=""></div></figure></div></section>
+<section><div class="head"><h2><i class="sw" style="background:linear-gradient(135deg,#ff8a2a 50%,#2dd4bf 50%)"></i>Sunset Orange + Teal</h2><span>Orange primary, teal only on the "live" and "running" status dots for a friendlier two-tone feel.</span><a href="http://localhost:3100/garage?palette=sunset" target="_blank">Open live ↗</a></div>
+<div class="shots"><figure><figcaption>Desktop</figcaption><div class="frame"><img src="sunset-desktop-full.png" alt=""></div></figure><figure><figcaption>Mobile</figcaption><div class="frame"><img src="sunset-mobile-full.png" alt=""></div></figure></div></section>
+<section><div class="head"><h2><i class="sw" style="background:#f5a524"></i>Shop Amber</h2><span>Gold-orange like shop lights. Softest and most "informative" of the warm options.</span><a href="http://localhost:3100/garage?palette=amber" target="_blank">Open live ↗</a></div>
+<div class="shots"><figure><figcaption>Desktop</figcaption><div class="frame"><img src="amber-desktop-full.png" alt=""></div></figure><figure><figcaption>Mobile</figcaption><div class="frame"><img src="amber-mobile-full.png" alt=""></div></figure></div></section>
+<section><div class="head"><h2><i class="sw" style="background:#2d7ff9"></i>Performance Blue</h2><span>Fiesta ST blue. Cool, trustworthy, most résumé-like; least automotive-aggressive.</span><a href="http://localhost:3100/garage?palette=blue" target="_blank">Open live ↗</a></div>
+<div class="shots"><figure><figcaption>Desktop</figcaption><div class="frame"><img src="blue-desktop-full.png" alt=""></div></figure><figure><figcaption>Mobile</figcaption><div class="frame"><img src="blue-mobile-full.png" alt=""></div></figure></div></section>
+<section><div class="head"><h2><i class="sw" style="background:#e63946"></i>Racing Red (current, for reference)</h2><span>The original.</span><a href="http://localhost:3100/garage?palette=red" target="_blank">Open live ↗</a></div>
+<div class="shots"><figure><figcaption>Desktop</figcaption><div class="frame"><img src="red-desktop-full.png" alt=""></div></figure><figure><figcaption>Mobile</figcaption><div class="frame"><img src="red-mobile-full.png" alt=""></div></figure></div></section>
+</main></body></html>

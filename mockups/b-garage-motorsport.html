@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon Sassin | Support Engineer &amp; Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141518;--bg2:#1b1d21;--panel:#202227;--panel2:#26292f;--line:#33363d;
+  --text:#d9dbe0;--muted:#9097a3;--dim:#6b717c;--red:#e63946;--red2:#ff5a66;
+  --display:'Barlow Condensed',Impact,sans-serif;--body:'Barlow',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --carbon:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);
+  --brushed:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.label{font:600 13px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.label::before{content:"";display:inline-block;width:22px;height:2px;background:var(--red);vertical-align:middle;margin-right:10px;transform:skewX(-30deg)}
+h2{font:700 clamp(36px,5vw,58px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin:12px 0 28px}
+h3{font:700 24px/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font:500 12px/1 var(--mono);color:var(--muted);border:1px solid var(--line);background:var(--bg2);padding:6px 9px;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;padding:13px 20px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#fff;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:background .2s}
+.btn:hover{background:var(--panel2)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.red:hover{background:var(--red2)}
+.btn svg{width:16px;height:16px}
+section{position:relative;padding:72px 0}
+.alt{background:var(--bg2);background-image:var(--carbon);clip-path:polygon(0 36px,100% 0,100% calc(100% - 36px),0 100%);padding:104px 0}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(20,21,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--red) 0 120px,transparent 120px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--display);letter-spacing:.06em;color:#fff}
+.logo b{display:grid;place-items:center;width:38px;height:36px;background:var(--red);color:#fff;font-size:18px;clip-path:polygon(20% 0,100% 0,80% 100%,0 100%)}
+.links{display:flex;gap:30px}
+.links a{font:600 14px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.links a:hover{color:#fff}
+.nav .btn{padding:10px 16px;font-size:13px}
+
+/* HERO */
+.hero{padding:96px 0 110px;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,rgba(230,57,70,.12),transparent 55%),var(--brushed),var(--bg)}
+.hero::before{content:"";position:absolute;top:-10%;right:14%;width:46px;height:130%;background:var(--red);transform:skewX(-24deg);opacity:.9;box-shadow:70px 0 0 -12px rgba(230,57,70,.35)}
+.hero .wrap{position:relative}
+.plate{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(#f1f2f4,#cfd2d8);color:#15171a;border:3px solid #15171a;outline:2px solid #8a9099;border-radius:8px;padding:8px 16px;font:700 15px/1.1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.plate i{font:700 11px/1 var(--mono);font-style:normal;background:#15171a;color:#f1f2f4;padding:5px 6px;border-radius:3px;letter-spacing:.05em}
+.hero h1{font:800 clamp(72px,13vw,184px)/.84 var(--display);text-transform:uppercase;color:#fff;letter-spacing:-.01em;margin:28px 0 18px}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--red)}
+.tagline{font:600 clamp(22px,2.6vw,30px)/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+.sub{max-width:640px;color:var(--muted);margin:18px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;max-width:860px}
+.gauge{position:relative;background:radial-gradient(circle at 50% 0,#2c2f36,#17181c);border:2px solid #3b3f47;border-radius:16px;padding:18px 20px 16px;box-shadow:inset 0 0 0 4px #111215,inset 0 8px 22px rgba(0,0,0,.6),0 6px 20px rgba(0,0,0,.35)}
+.gauge::before{content:"";position:absolute;top:12px;right:16px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.gauge small{font:600 11px/1 var(--display);letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+.gauge div{font:700 19px/1.2 var(--mono);color:#fff;margin-top:10px;background:#0c0d0f;border:1px solid #2a2d33;border-radius:6px;padding:9px 12px;letter-spacing:.02em}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.about-grid p strong{color:var(--text);font-weight:600}
+.stats{display:grid;gap:14px}
+.stat{display:flex;gap:18px;align-items:center;background:var(--panel);background-image:var(--brushed);border:1px solid var(--line);border-left:4px solid var(--red);padding:18px 20px}
+.stat b{font:800 40px/1 var(--display);color:#fff;min-width:72px}
+.stat span{display:block;font:700 16px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.stat em{font-style:normal;font-size:14px;color:var(--dim)}
+.cert{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px dashed #4a4e57;background:rgba(230,57,70,.05)}
+.cert svg{flex:none;width:40px;height:40px;color:var(--red)}
+.cert strong{display:block;font:700 17px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.cert a{font:500 13px/1 var(--mono);color:var(--red2)}
+
+/* OFF THE CLOCK */
+.otc{margin-top:72px}
+.otc-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.otc-head h3{font-size:40px;margin-top:12px}
+.shift{display:flex;align-items:center;background:#0e0f11;border:1px solid var(--line);border-radius:40px;padding:6px}
+.shift span{display:flex;align-items:center;gap:8px;font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 14px;border-radius:30px;white-space:nowrap}
+.shift span i{font:700 12px/1 var(--mono);font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #4a4e57;color:var(--text)}
+.shift span.on{background:var(--red);color:#fff}
+.shift span.on i{border-color:#fff;color:#fff}
+.shift svg{width:18px;height:18px;color:var(--dim);flex:none}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);padding:26px 24px;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;right:22px;width:10px;height:100%;background:linear-gradient(var(--red),transparent 70%);transform:skewX(-20deg);opacity:.5}
+.card .ico{width:48px;height:48px;display:grid;place-items:center;background:#111215;border:1px solid var(--line);border-radius:50%;color:var(--red);margin-bottom:18px}
+.card .ico svg{width:24px;height:24px}
+.card p{color:var(--muted);font-size:16px;margin-top:10px}
+.road{display:flex;align-items:center;margin-top:16px;font:700 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.road b{background:#111215;border:1px solid var(--line);padding:7px 8px;color:var(--text);white-space:nowrap}
+.road b:last-child{background:var(--red);border-color:var(--red);color:#fff}
+.road i{flex:1;min-width:10px;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 5px,transparent 5px 9px)}
+
+/* EXPERIENCE */
+.track{position:relative;padding-left:76px}
+.track::before{content:"";position:absolute;left:24px;top:6px;bottom:6px;width:10px;background:repeating-linear-gradient(#3b3f47 0 14px,transparent 14px 24px);border-left:2px solid #2a2d33;border-right:2px solid #2a2d33}
+.job{position:relative;margin-bottom:22px}
+.job:last-child{margin-bottom:0}
+.marker{position:absolute;left:-76px;top:20px;width:58px;height:36px;background:#f1f2f4;color:#15171a;border:2px solid #15171a;border-radius:4px 4px 14px 14px;display:grid;place-items:center;font:700 13px/1 var(--mono);box-shadow:0 0 0 4px var(--bg2)}
+.job.now .marker{background:var(--red);color:#fff}
+.jcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);padding:24px 26px}
+.jtop{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.co{font:600 15px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red2);margin-top:4px}
+.co em{font-style:normal;color:var(--dim)}
+.when{font:500 13px/1 var(--mono);color:var(--text);background:#0e0f11;border:1px solid var(--line);padding:7px 10px;border-radius:3px;white-space:nowrap}
+.jcard>p{color:var(--muted);margin:12px 0 8px}
+.jcard ul{list-style:none;display:grid;gap:6px}
+.jcard li{position:relative;padding-left:20px;font-size:16px}
+.jcard li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:3px;background:var(--red);transform:skewX(-30deg)}
+
+/* SKILLS */
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.spec{background:var(--panel);border:1px solid var(--line)}
+.spec h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:20px;padding:16px 20px;background:var(--panel2);background-image:var(--brushed);border-bottom:2px solid var(--red)}
+.spec h3 small{font:500 11px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
+.spec dl{display:grid;grid-template-columns:130px 1fr;font-size:15px}
+.spec dt,.spec dd{padding:10px 20px;border-bottom:1px solid #2a2d33}
+.spec dt{font:500 12px/1.9 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.spec dd{padding-left:0}
+.spec dl>*:nth-last-child(-n+2){border-bottom:0}
+
+/* PROJECTS */
+.feat{display:grid;grid-template-columns:1.15fr 1fr;background:var(--panel);border:1px solid var(--line);margin-bottom:20px;overflow:hidden}
+.shot{background:#0c0d0f;padding:22px;border-right:1px solid var(--line);display:flex;align-items:center}
+.shot img{border:1px solid #2f3238;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.5);width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.feat-body{padding:30px 30px 28px}
+.status{display:inline-flex;align-items:center;gap:10px;background:#0e0f11;border:1px solid var(--line);border-radius:30px;padding:7px 14px 7px 8px;font:600 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.status i{width:14px;height:14px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.18),0 0 12px #3ddc84}
+.feat h3{font-size:34px;margin-top:18px}
+.feat .co{margin:6px 0 12px}
+.feat-body>p{color:var(--muted);font-size:16px}
+.checks{list-style:none;display:grid;gap:7px;margin:16px 0}
+.checks li{position:relative;padding-left:22px;font-size:15px}
+.checks li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border:2px solid var(--red);transform:rotate(45deg)}
+.feat-body .note{font:500 13px/1.5 var(--mono);color:var(--dim);border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tool{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);padding:26px}
+.tool .live{font:700 12px/1 var(--mono);color:#3ddc84;letter-spacing:.06em}
+.tool h3{margin:12px 0 10px}
+.tool p{color:var(--muted);font-size:16px}
+.tool .feats{color:var(--text);font-size:14px;margin-top:12px}
+.tool .tags{margin:16px 0 22px}
+.tool .btn{margin-top:auto;align-self:flex-start}
+
+/* CONNECT */
+.connect{position:relative;padding:100px 0 0;background:var(--brushed),#0f1012;border-top:1px solid var(--line);overflow:hidden}
+.connect::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#0f1012 14px 28px);opacity:.7}
+.connect>.wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.connect p{color:var(--muted);max-width:520px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns .btn{justify-content:center}
+.foot{margin-top:72px;border-top:1px solid var(--line);padding:22px 0}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font:500 13px/1 var(--mono);color:var(--dim)}
+.foot nav{display:flex;gap:18px;font:600 13px/1 var(--display);letter-spacing:.18em;text-transform:uppercase}
+.foot nav a:hover{color:#fff}
+
+.tabbar{display:none}
+
+@media (max-width:960px){
+  .about-grid,.feat,.connect>.wrap{grid-template-columns:1fr}
+  .cards3,.specs,.duo{grid-template-columns:1fr}
+  .shot{border-right:0;border-bottom:1px solid var(--line)}
+  .hero::before{right:-4%;opacity:.5}
+  .btns{max-width:520px}
+}
+@media (max-width:720px){
+  body{font-size:16px;padding-bottom:76px}
+  html{scroll-padding-top:62px}
+  .wrap{padding:0 20px}
+  .links{display:none}
+  .nav .wrap{height:56px}
+  section{padding:48px 0}
+  .alt{padding:68px 0;clip-path:polygon(0 18px,100% 0,100% calc(100% - 18px),0 100%)}
+  h2{margin-bottom:20px}
+  .hero{padding:48px 0 60px}
+  .hero::before{width:26px;right:-2%;box-shadow:40px 0 0 -8px rgba(230,57,70,.35)}
+  .hero h1{margin-top:24px}
+  .hero h1 span{-webkit-text-stroke:1.5px var(--red)}
+  .plate{font-size:12px;padding:7px 12px;letter-spacing:.08em}
+  .gauges{grid-template-columns:1fr;gap:10px;margin-top:34px}
+  .gauge{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px}
+  .gauge::before{display:none}
+  .gauge div{margin:0;font-size:14px;padding:7px 10px}
+  .cta .btn{flex:1;justify-content:center}
+  .otc{margin-top:44px}
+  .otc-head h3{font-size:32px}
+  .shift{width:100%;justify-content:space-between;padding:4px}
+  .shift span{padding:8px 6px;font-size:11px;letter-spacing:.04em;gap:5px}
+  .shift span i{width:18px;height:18px;font-size:10px}
+  .shift svg{width:12px}
+  .road{font-size:11px;letter-spacing:.04em}
+  .track{padding-left:0}
+  .track::before{display:none}
+  .marker{position:static;display:inline-grid;width:auto;height:26px;padding:0 12px;border-radius:4px 4px 0 0;box-shadow:none;font-size:12px}
+  .jcard{padding:20px 18px}
+  .spec dl{grid-template-columns:1fr}
+  .spec dt{padding-bottom:0;border-bottom:0}
+  .spec dd{padding:2px 20px 10px}
+  .feat-body,.tool{padding:22px 18px}
+  .feat h3{font-size:28px}
+  .shot{padding:12px}
+  .connect{padding-top:60px}
+  .foot{margin-top:44px}
+  .foot nav{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(17,18,21,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red) 0 20%,transparent 20%)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font:600 10px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .tabbar a:hover,.tabbar a:focus,.tabbar a:active{color:#fff}
+  .tabbar a:focus svg{color:var(--red)}
+  .tabbar svg{width:22px;height:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><b>BS</b>SASSIN</a>
+    <nav class="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#connect">Connect</a>
+    </nav>
+    <a href="#" class="btn red">Resume</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <span class="plate"><i>VA</i>Customer Experience Specialist @ DealerOn</span>
+    <h1>Brandon<span>Sassin</span></h1>
+    <p class="tagline">Support Engineer &amp; Developer</p>
+    <p class="sub">10+ years of technical support and web development across SaaS platforms, proprietary CMS solutions, and customer-facing web technologies. Based in Chesapeake, VA, born and raised in Virginia Beach. On the side, I build with AI.</p>
+    <div class="cta">
+      <a href="#projects" class="btn red">View Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="https://www.linkedin.com/in/brandon-sassin-163090188/" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="gauges">
+      <div class="gauge"><small>Location</small><div>Chesapeake, VA</div></div>
+      <div class="gauge"><small>Expertise</small><div>Support Development</div></div>
+      <div class="gauge"><small>Current Role</small><div>CXS @ DealerOn</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <span class="label">01 / About</span>
+    <h2>Who Am I?</h2>
+    <div class="about-grid">
+      <div>
+        <p>Born and raised in Virginia Beach, Virginia. I got into the tech world around 2016 and now have <strong>10+ years of combined experience</strong> in technical support and web development, supporting SaaS platforms, proprietary CMS solutions, and customer-facing web technologies. I offer a blend of troubleshooting prowess and coding expertise, with a specialization in <strong>Support Development</strong>.</p>
+        <p>At DealerOn I was promoted from Customer Specialist I to <strong>Customer Experience Specialist</strong>, where I serve as a subject matter expert for the Customer Support team: validating cases, guiding resolution strategy, and driving knowledge management and process improvement. Before that, at Dealer Inspire / Cars Commerce, I used Salesforce, WordPress, PHP, JavaScript, and SCSS to resolve escalated client support tickets.</p>
+        <div class="tags"><span class="tag">Technical Support</span><span class="tag">Support Development</span><span class="tag">WordPress / PHP</span><span class="tag">JavaScript / TypeScript</span><span class="tag">Angular / React</span><span class="tag">AI Tooling</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10+</b><div><span>Years in Tech</span><em>Since 2016</em></div></div>
+        <div class="stat"><b>AI</b><div><span>Builder on the Side</span><em>Claude Code daily and a multi-agent workspace of my own</em></div></div>
+        <div class="stat"><b>CMS</b><div><span>Platform Support</span><em>WordPress, Drupal, Shopify, proprietary</em></div></div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m9.5 9 1.7 1.7L14.5 7.5"/></svg>
+          <div><strong>Google IT Support Professional Certificate</strong><a href="https://www.credly.com/badges/3ba254ad-5d5c-4a03-b6a7-8375c2506258/public_url" target="_blank" rel="noopener">2023 · Verified on Credly &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="otc">
+      <div class="otc-head">
+        <div><span class="label">Off the Clock</span><h3>Wrenches, Cards &amp; Code</h3></div>
+        <div class="shift" aria-label="Career path">
+          <span><i>1</i>Mechanic</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span><i>2</i>Tech Support</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="on"><i>3</i>Dealer Websites</span>
+        </div>
+      </div>
+      <div class="cards3">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1M3 13v4a1 1 0 0 0 1 1h1M3 13h18M9 18h6"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg></div>
+          <h3>The Garage</h3>
+          <p>I am really into cars. My daily is a 2019 Ford Fiesta ST and my project is a 1998 Honda Prelude that I keep running and improving myself.</p>
+          <div class="tags"><span class="tag">1998 Honda Prelude</span><span class="tag">2019 Ford Fiesta ST</span></div>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.7-.7-2.5z"/></svg></div>
+          <h3>Wrench to Keyboard</h3>
+          <p>My first job was as a mechanic. I moved into tech and was genuinely happy to land at companies building websites for car dealerships, where both worlds finally meet.</p>
+          <div class="road"><b>Mechanic</b><i></i><b>Tech Support</b><i></i><b>Dealer Sites</b></div>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="11" height="16" rx="1.5" transform="rotate(-10 9.5 11)"/><rect x="9" y="4" width="11" height="16" rx="1.5"/><circle cx="14.5" cy="12" r="2.6"/><path d="M11.9 12h5.2"/></svg></div>
+          <h3>The Collection</h3>
+          <p>I collect Pokémon cards and sports cards. Part nostalgia, part the thrill of the hunt for the next one.</p>
+          <div class="tags"><span class="tag">Pokémon TCG</span><span class="tag">Sports Cards</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <span class="label">02 / Experience</span>
+    <h2>The Road So Far</h2>
+    <div class="track">
+      <div class="job now">
+        <span class="marker">2026</span>
+        <div class="jcard">
+          <div class="jtop"><div><h3>Customer Experience Specialist (CXS)</h3><div class="co">DealerOn <em>· Chesapeake, VA</em></div></div><span class="when">Feb 2026 – Present</span></div>
+          <p>Subject matter expert for DealerOn's Customer Support team, validating support cases, guiding resolution strategy, and driving knowledge management and process improvement initiatives.</p>
+          <ul>
+            <li>Serve as SME for Customer Support processes, reviewing and validating support cases for quality, accuracy, and adherence to workflows.</li>
+            <li>Provide guidance and recommended resolution paths through detailed internal case reviews.</li>
+            <li>Promote knowledge adoption by linking relevant Support Knowledge Base (SKB) resources.</li>
+            <li>Identify documentation gaps and collaborate with knowledge management teams to create or update SKBs.</li>
+            <li>Analyze recurring case trends and recommend workflow, intake, and consistency improvements.</li>
+          </ul>
+          <div class="tags"><span class="tag">Support QA</span><span class="tag">Knowledge Management</span><span class="tag">Process Improvement</span><span class="tag">Case Review</span><span class="tag">Salesforce</span></div>
+        </div>
+      </div>
+      <div class="job">
+        <span class="marker">2024</span>
+        <div class="jcard">
+          <div class="jtop"><div><h3>Customer Specialist I</h3><div class="co">DealerOn <em>· Virginia Beach, VA</em></div></div><span class="when">Dec 2024 – Feb 2026</span></div>
+          <p>Advanced technical support for DealerOn's automotive website platform across phone, ticket, and email.</p>
+          <ul>
+            <li>Delivered phone, ticket, and email technical support while consistently meeting SLA and quality targets.</li>
+            <li>Resolved complex cases involving DealerOn's proprietary CMS, HTML, CSS, JavaScript, and third-party integrations.</li>
+            <li>Diagnosed root causes of platform, content, and front-end issues.</li>
+            <li>Developed internal tooling and documentation that improved support workflows.</li>
+          </ul>
+          <div class="tags"><span class="tag">Proprietary CMS</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Third-Party Integrations</span><span class="tag">Internal Tooling</span></div>
+        </div>
+      </div>
+      <div class="job">
+        <span class="marker">2023</span>
+        <div class="jcard">
+          <div class="jtop"><div><h3>Support Developer</h3><div class="co">Dealer Inspire (CARS Commerce) <em>· Virginia Beach, VA</em></div></div><span class="when">Sep 2023 – Sep 2024</span></div>
+          <p>Advanced technical support for automotive dealership websites built on WordPress, handling escalations from Tier 1.</p>
+          <ul>
+            <li>Resolved complex tickets using PHP, JavaScript, SCSS, and Advanced Custom Fields (ACF) in WordPress.</li>
+            <li>Managed tickets through Salesforce, meeting or exceeding SLA targets.</li>
+            <li>Collaborated with Tier 1 to streamline escalation and knowledge sharing.</li>
+          </ul>
+          <div class="tags"><span class="tag">WordPress</span><span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">SCSS</span><span class="tag">ACF</span><span class="tag">Salesforce</span></div>
+        </div>
+      </div>
+      <div class="job">
+        <span class="marker">2021</span>
+        <div class="jcard">
+          <div class="jtop"><div><h3>Developer</h3><div class="co">Chitra Productions <em>· Norfolk, VA</em></div></div><span class="when">Feb 2021 – Jan 2023</span></div>
+          <p>Development team member at a woman-owned Defense Department contractor.</p>
+          <ul>
+            <li>Designed and developed a scalable summer internship application using Node.js, Angular, and AWS Amplify for hundreds of thousands of users.</li>
+            <li>Contributed to 200+ hours of interactive trainee courses in Adobe Captivate using JavaScript and CSS.</li>
+          </ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Angular</span><span class="tag">AWS Amplify</span><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">Adobe Captivate</span></div>
+        </div>
+      </div>
+      <div class="job">
+        <span class="marker">2016</span>
+        <div class="jcard">
+          <div class="jtop"><div><h3>Technical Support 1E</h3><div class="co">InMotion Hosting <em>· Virginia Beach, VA</em></div></div><span class="when">Mar 2016 – 2021</span></div>
+          <p>Tier 1 expert in a LAMP hosting environment handling direct inquiries and escalations.</p>
+          <ul>
+            <li>Used Linux CLI to troubleshoot website, email, and server issues.</li>
+            <li>Supported popular CMS platforms, server configurations, email systems, and DNS.</li>
+            <li>Performed WordPress installs, backups, restorations, and complex troubleshooting.</li>
+          </ul>
+          <div class="tags"><span class="tag">Linux CLI</span><span class="tag">LAMP</span><span class="tag">WordPress</span><span class="tag">DNS</span><span class="tag">Email Systems</span><span class="tag">cPanel</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="label">03 / Skills</span>
+    <h2>Spec Sheet</h2>
+    <div class="specs">
+      <div class="spec">
+        <h3>Languages &amp; Frameworks <small>SPEC-01</small></h3>
+        <dl><dt>Markup</dt><dd>HTML, CSS / SCSS, TailwindCSS, Bootstrap</dd><dt>Languages</dt><dd>JavaScript, TypeScript, PHP</dd><dt>Frameworks</dt><dd>Angular, React, Next.js, jQuery</dd><dt>Runtime</dt><dd>Node.js</dd></dl>
+      </div>
+      <div class="spec">
+        <h3>AI &amp; Automation <small>SPEC-02</small></h3>
+        <dl><dt>Agents</dt><dd>Claude Code, Claude Agent SDK</dd><dt>Orchestration</dt><dd>Multi-Agent Workflows</dd><dt>Models</dt><dd>Ollama (Local Models), OpenAI-Compatible APIs</dd><dt>Craft</dt><dd>Prompt Design</dd></dl>
+      </div>
+      <div class="spec">
+        <h3>Platforms &amp; Infrastructure <small>SPEC-03</small></h3>
+        <dl><dt>CMS</dt><dd>WordPress, Drupal, Shopify, Proprietary CMS</dd><dt>Data</dt><dd>MySQL, SQLite</dd><dt>Cloud</dt><dd>AWS, Google Firebase, Vercel</dd><dt>Systems</dt><dd>Git, Linux / LAMP, Windows, Mac</dd></dl>
+      </div>
+      <div class="spec">
+        <h3>Support Operations <small>SPEC-04</small></h3>
+        <dl><dt>Tools</dt><dd>Salesforce, Zendesk, Jira</dd><dt>Quality</dt><dd>Case Review &amp; QA, Root-Cause Diagnosis</dd><dt>Knowledge</dt><dd>Knowledge Base Management, Internal Tooling &amp; Docs</dd><dt>Process</dt><dd>SLA &amp; Escalation Workflows, De-escalation</dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <span class="label">04 / Projects</span>
+    <h2>In the Shop</h2>
+    <article class="feat">
+      <div class="shot"><img src="../public/projects/ai-hq-overview.png" alt="AI Headquarters dashboard showing the Virtual Office and agent activity" width="1600" height="1000" loading="lazy"></div>
+      <div class="feat-body">
+        <span class="status"><i></i>Running locally · Private build</span>
+        <h3>AI Headquarters</h3>
+        <div class="co">Multi-Agent AI Workspace</div>
+        <p>A personal multi-agent AI workspace I built and run on my own machine. You talk to one primary AI, Atlas, who plans the work, delegates to specialist agents, and reports back. A Virtual Office shows every agent at its desk, animated from the real state of its runs.</p>
+        <ul class="checks">
+          <li>Atlas plus seven specialist agents for development, design, research, QA, and docs</li>
+          <li>Agents read and edit files, run commands, and search the web under a permission engine</li>
+          <li>Task board with Kanban, dependencies, milestones, and review loops</li>
+          <li>Works with local models through Ollama, free hosted providers, or Claude</li>
+        </ul>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Claude Agent SDK</span><span class="tag">Ollama</span></div>
+        <p class="note">// Not public yet. It runs locally on my machine. Happy to demo it live.</p>
+      </div>
+    </article>
+    <div class="duo">
+      <article class="tool">
+        <span class="live">● LIVE ON VERCEL</span>
+        <h3>JWT Debugger &amp; Secret Inspector Pro</h3>
+        <p>100% client-side JWT decoder: inspect header, payload claims, and signature; check iat/exp; verify signature with a secret or public key.</p>
+        <p class="feats">Client-side decoding · Claims &amp; expiration · Signature verification · Sample tokens · Copy header/payload/signature</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">JWT</span><span class="tag">Vercel</span></div>
+        <a href="https://jwt-debugger-inspector.vercel.app/" class="btn red" target="_blank" rel="noopener">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+      <article class="tool">
+        <span class="live">● LIVE ON VERCEL</span>
+        <h3>JSON/YAML Formatter &amp; Validator Pro</h3>
+        <p>Private, client-side JSON/YAML formatter and validator: beautify, minify, JSON⇄YAML, indent options, instant validation.</p>
+        <p class="feats">Format / beautify · Minify · JSON ⇄ YAML conversion · 2 / 4 space or tab indent · Instant validation</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">JSON</span><span class="tag">YAML</span><span class="tag">Vercel</span></div>
+        <a href="https://json-yaml-formatter-pro.vercel.app/" class="btn red" target="_blank" rel="noopener">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="connect" class="connect">
+  <div class="wrap">
+    <div>
+      <span class="label">05 / Connect</span>
+      <h2>Find Me Online</h2>
+      <p>I'm happily employed at DealerOn and not looking, but always glad to connect. Reach out on LinkedIn or take a look at my resume.</p>
+    </div>
+    <div class="btns">
+      <a href="https://www.linkedin.com/in/brandon-sassin-163090188/" class="btn red" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21h-4z"/></svg>LinkedIn</a>
+      <a href="https://github.com/bksassin" class="btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      <a href="https://www.credly.com/badges/3ba254ad-5d5c-4a03-b6a7-8375c2506258/public_url" class="btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Credly</a>
+      <a href="#" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg>Resume PDF</a>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="wrap">
+      <span>© 2026 Brandon Sassin</span>
+      <nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#connect">Connect</a></nav>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>About</a>
+  <a href="#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 21 10 3M18 21 14 3M12 6v2M12 11v2M12 16v2"/></svg>Experience</a>
+  <a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Skills</a>
+  <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>Projects</a>
+  <a href="#connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Connect</a>
+</nav>
+</body>
+</html>

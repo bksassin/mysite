@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon Sassin · Support Engineer &amp; Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--paper:#fffdf8;--ink:#1a1a18;--soft:#55524b;--mute:#8a857a;--rule:#dcd7cc;--acc:#1f5f5b;--acc-soft:#e3ece9;--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.ul{background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 1px no-repeat;transition:background-size .3s ease;padding-bottom:1px}
+.ul:hover,.ul:focus-visible{background-size:100% 1px;color:var(--acc)}
+.label{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.shell{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);max-width:1280px;margin:0 auto;gap:72px;padding:0 48px}
+
+/* Rail */
+.rail{position:sticky;top:0;height:100vh;padding:64px 0 48px;display:flex;flex-direction:column;border-right:1px solid var(--rule);padding-right:40px}
+.rail h1{font:400 46px/1.02 var(--serif);letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.rail h1 em{font-style:italic;color:var(--acc)}
+.tag{margin-top:14px;font:400 17px/1.4 var(--serif);font-style:italic;color:var(--soft)}
+.badge{margin-top:20px;font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block}
+.nav{margin-top:48px;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:14px;padding:7px 0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+.nav a::before{content:"";width:24px;height:1px;background:currentColor;transition:width .25s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a:hover::before,.nav a.on::before{width:48px;background:var(--acc)}
+.rail-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}
+
+/* Content */
+main{max-width:720px;padding:64px 0 0}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+section:first-child{border-top:0;padding-top:0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+.sec-head .n{font:400 14px var(--serif);font-style:italic;color:var(--mute)}
+h2{font:400 34px/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:22px}
+h3{font:600 20px/1.3 var(--serif)}
+p+p{margin-top:16px}
+.lede{font:400 25px/1.45 var(--serif);color:var(--ink);letter-spacing:-.005em}
+.lede em{color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.facts div{padding:14px 16px 14px 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.facts dt{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin-top:6px;font:400 16px var(--serif)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-size:14px;font-weight:500;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.prose{color:var(--soft)}
+.prose strong{color:var(--ink);font-weight:500}
+.chips{margin-top:22px;font-size:14px;color:var(--soft)}
+.chips span+span::before{content:" · ";color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0}
+.stat b{display:block;font:400 40px/1 var(--serif);color:var(--acc);letter-spacing:-.02em}
+.stat span{display:block;margin-top:10px;font-size:13px;font-weight:600}
+.stat small{display:block;font-size:13px;color:var(--mute);line-height:1.5;margin-top:2px}
+.cert{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14px}
+.cert strong{font:400 17px var(--serif)}
+.cert small{color:var(--mute);display:block}
+.otc{margin-top:40px}
+.otc h3{font:400 italic 24px var(--serif);margin-bottom:18px}
+.otc li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--rule)}
+.otc li:last-child{border-bottom:1px solid var(--rule)}
+.ico{width:36px;height:36px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
+.ico svg{width:18px;height:18px}
+.otc b{font-weight:600;font-size:15px}
+.otc p{font-size:15px;color:var(--soft);margin-top:2px}
+.otc .meta{font-size:12px;color:var(--acc);margin-top:6px;letter-spacing:.02em}
+
+/* Experience */
+.job{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--rule)}
+.job:first-of-type{border-top:1px solid var(--ink)}
+.when{font-size:13px;color:var(--mute);line-height:1.5;padding-top:4px}
+.when b{display:block;color:var(--ink);font-weight:500}
+.co{font-size:14px;color:var(--acc);margin:2px 0 10px}
+.co span{color:var(--mute)}
+.job p{font-size:15px;color:var(--soft)}
+.job ul{margin-top:12px}
+.job li{position:relative;padding-left:18px;font-size:15px;color:var(--soft);margin-top:6px}
+.job li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--acc)}
+.tags{margin-top:12px;font-size:12px;color:var(--mute);letter-spacing:.02em}
+.tags span+span::before{content:" / ";color:var(--rule)}
+
+/* Skills */
+.sk{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--rule)}
+.sk:first-of-type{border-top:1px solid var(--ink)}
+.sk h4{font:400 18px/1.3 var(--serif)}
+.sk div{display:flex;flex-wrap:wrap;gap:6px 6px}
+.sk div span{font-size:13px;padding:3px 10px;border:1px solid var(--rule);background:var(--paper);border-radius:2px}
+.sk.ai div span{border-color:#b8d0cb;background:var(--acc-soft);color:var(--acc)}
+
+/* Projects */
+.feat .status{display:inline-block;font-size:12px;font-weight:500;color:var(--acc);margin-bottom:8px}
+.feat h3{font-size:28px;font-weight:400}
+.feat .sub{font:italic 400 17px var(--serif);color:var(--soft);margin:2px 0 16px}
+figure{margin:28px 0 24px}
+figure .frame{background:var(--paper);border:1px solid var(--rule);padding:10px;box-shadow:0 1px 0 var(--rule)}
+figcaption{display:flex;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);font-style:italic;font-family:var(--serif)}
+figcaption b{font:600 10px/1.9 var(--sans);font-style:normal;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.note{margin-top:18px;padding-left:16px;border-left:2px solid var(--acc);font:italic 400 16px var(--serif);color:var(--ink)}
+.live{margin-top:48px}
+.tool{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-top:1px solid var(--rule)}
+.tool:last-child{border-bottom:1px solid var(--rule)}
+.tool h3{font-size:19px}
+.tool p{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.tool .tags{grid-column:1/-1;margin-top:0}
+.tool .go{font-size:13px;font-weight:500;color:var(--acc);white-space:nowrap;align-self:start;padding-top:4px}
+
+/* Connect */
+.connect h2{font-size:44px}
+.connect p{color:var(--soft);max-width:520px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0 48px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+footer nav{display:flex;gap:18px}
+
+/* Mobile */
+@media (max-width:960px){
+ .shell{display:block;padding:0}
+ .rail{position:sticky;top:0;z-index:10;height:auto;padding:14px 20px 0;border-right:0;border-bottom:1px solid var(--rule);background:rgba(247,245,240,.94);backdrop-filter:blur(8px)}
+ .rail-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .rail h1{font-size:22px;white-space:nowrap}
+ .rail h1 br{display:none}
+ .tag,.badge,.rail-foot{display:none}
+ .rail .res{display:inline-flex!important}
+ .nav{flex-direction:row;gap:8px;margin:12px -20px 0;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{flex:none;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;font-size:11px;background:var(--paper)}
+ .nav a::before{display:none}
+ .nav a.on,.nav a:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+ main{padding:36px 20px 0;max-width:none}
+ html{scroll-padding-top:110px}
+}
+@media (max-width:640px){
+ section{padding:40px 0}
+ h2{font-size:28px}
+ .lede{font-size:21px}
+ .facts{grid-template-columns:1fr}
+ .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+ .stats{grid-template-columns:1fr;gap:18px}
+ .stat{display:grid;grid-template-columns:84px 1fr;align-items:baseline}
+ .stat b{font-size:32px;grid-row:span 2}
+ .stat span{margin-top:0}
+ .job,.sk{grid-template-columns:1fr;gap:6px}
+ .job{padding:22px 0}
+ .when b{display:inline;margin-right:6px}
+ .cert{flex-direction:column;align-items:flex-start}
+ .connect h2{font-size:34px}
+ .btn{flex:1 1 auto;justify-content:center}
+ .tool{grid-template-columns:1fr}
+}
+.rail .res{display:none;font-size:12px;font-weight:600;padding:7px 14px;border:1px solid var(--ink)}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+ <div class="rail-top">
+  <h1>Brandon<br> <em>Sassin</em></h1>
+  <a class="res" href="#">Résumé</a>
+ </div>
+ <p class="tag">Support Engineer &amp; Developer</p>
+ <p class="badge"><i></i>Customer Experience Specialist @ DealerOn</p>
+ <nav class="nav" aria-label="Sections">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#connect">Connect</a>
+ </nav>
+ <div class="rail-foot">
+  <a class="ul" href="https://www.linkedin.com/in/brandon-sassin-163090188/">LinkedIn</a>
+  <a class="ul" href="https://github.com/bksassin">GitHub</a>
+  <a class="ul" href="https://www.credly.com/badges/3ba254ad-5d5c-4a03-b6a7-8375c2506258/public_url">Credly</a>
+  <a class="ul" href="#">Résumé ↓</a>
+ </div>
+</aside>
+
+<main>
+<section id="top">
+ <p class="label">Chesapeake, Virginia · Eastern Time</p>
+ <p class="lede" style="margin-top:18px">10+ years of technical support and web development across SaaS platforms, proprietary CMS solutions, and customer-facing web technologies. Based in Chesapeake, VA, born and raised in Virginia Beach. <em>On the side, I build with AI.</em></p>
+ <dl class="facts">
+  <div><dt>Location</dt><dd>Chesapeake, VA</dd></div>
+  <div><dt>Expertise</dt><dd>Support Development</dd></div>
+  <div><dt>Current Role</dt><dd>CXS @ DealerOn</dd></div>
+ </dl>
+ <div class="btns">
+  <a class="btn solid" href="#projects">See my work</a>
+  <a class="btn" href="#">Résumé PDF ↓</a>
+ </div>
+</section>
+
+<section id="about">
+ <div class="sec-head"><span class="label">About</span><span class="n">No. 01</span></div>
+ <h2>Who am I?</h2>
+ <div class="prose">
+  <p>Born and raised in Virginia Beach, Virginia. I got into the tech world around 2016 and now have <strong>10+ years of combined experience</strong> in technical support and web development, supporting SaaS platforms, proprietary CMS solutions, and customer-facing web technologies. I offer a blend of troubleshooting prowess and coding expertise, with a specialization in <strong>Support Development</strong>.</p>
+  <p>At DealerOn I was promoted from Customer Specialist I to Customer Experience Specialist, where I serve as a subject matter expert for the Customer Support team: validating cases, guiding resolution strategy, and driving knowledge management and process improvement. Before that, at Dealer Inspire / Cars Commerce, I used Salesforce, WordPress, PHP, JavaScript, and SCSS to resolve escalated client support tickets.</p>
+ </div>
+ <p class="chips"><span>Technical Support</span><span>Support Development</span><span>WordPress / PHP</span><span>JavaScript / TypeScript</span><span>Angular / React</span><span>AI Tooling</span></p>
+ <div class="stats">
+  <div class="stat"><b>10+</b><span>Years in Tech</span><small>Since 2016</small></div>
+  <div class="stat"><b>AI</b><span>Building on the Side</span><small>Claude Code daily and a multi-agent workspace of my own</small></div>
+  <div class="stat"><b>CMS</b><span>Platform Support</span><small>WordPress, Drupal, Shopify, proprietary</small></div>
+ </div>
+ <div class="cert">
+  <div><small>Certificate · 2023</small><strong>Google IT Support Professional Certificate</strong></div>
+  <a class="ul" href="https://www.credly.com/badges/3ba254ad-5d5c-4a03-b6a7-8375c2506258/public_url" style="color:var(--acc);font-weight:500">Verified on Credly →</a>
+ </div>
+ <div class="otc">
+  <h3>Off the Clock</h3>
+  <ul>
+   <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13l2-5h14l2 5v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+    <div><b>The Garage</b><p>I am really into cars. My daily is a 2019 Ford Fiesta ST and my project is a 1998 Honda Prelude that I keep running and improving myself.</p><p class="meta">1998 Honda Prelude · 2019 Ford Fiesta ST</p></div></li>
+   <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6a4 4 0 0 0-5 5L3 17l3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/></svg></span>
+    <div><b>Wrench to Keyboard</b><p>My first job was as a mechanic. I moved into tech and was genuinely happy to land at companies building websites for car dealerships, where both worlds finally meet.</p><p class="meta">Mechanic → Tech Support → Dealer Websites</p></div></li>
+   <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="11" height="15" rx="1.5"/><path d="M9 21h9.5A1.5 1.5 0 0 0 20 19.5V7"/></svg></span>
+    <div><b>The Collection</b><p>I collect Pokémon cards and sports cards. Part nostalgia, part the thrill of the hunt for the next one.</p><p class="meta">Pokémon TCG · Sports Cards</p></div></li>
+  </ul>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="sec-head"><span class="label">Experience</span><span class="n">No. 02</span></div>
+ <h2>Where I've worked</h2>
+ <article class="job"><div class="when"><b>Feb 2026 – Present</b>Chesapeake, VA</div><div>
+  <h3>Customer Experience Specialist (CXS)</h3><p class="co">DealerOn <span>· promoted</span></p>
+  <p>Subject matter expert for DealerOn's Customer Support team, validating support cases, guiding resolution strategy, and driving knowledge management and process improvement initiatives.</p>
+  <ul><li>Serve as SME for Customer Support processes, reviewing and validating support cases for quality, accuracy, and adherence to workflows.</li><li>Provide guidance and recommended resolution paths through detailed internal case reviews.</li><li>Promote knowledge adoption by linking relevant Support Knowledge Base (SKB) resources.</li><li>Identify documentation gaps and collaborate with knowledge management teams to create or update SKBs.</li><li>Analyze recurring case trends and recommend workflow, intake, and consistency improvements.</li></ul>
+  <p class="tags"><span>Support QA</span><span>Knowledge Management</span><span>Process Improvement</span><span>Case Review</span><span>Salesforce</span></p>
+ </div></article>
+ <article class="job"><div class="when"><b>Dec 2024 – Feb 2026</b>Virginia Beach, VA</div><div>
+  <h3>Customer Specialist I</h3><p class="co">DealerOn</p>
+  <p>Advanced technical support for DealerOn's automotive website platform across phone, ticket, and email.</p>
+  <ul><li>Delivered phone, ticket, and email technical support while consistently meeting SLA and quality targets.</li><li>Resolved complex cases involving DealerOn's proprietary CMS, HTML, CSS, JavaScript, and third-party integrations.</li><li>Diagnosed root causes of platform, content, and front-end issues.</li><li>Developed internal tooling and documentation that improved support workflows.</li></ul>
+  <p class="tags"><span>Proprietary CMS</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Third-Party Integrations</span><span>Internal Tooling</span></p>
+ </div></article>
+ <article class="job"><div class="when"><b>Sep 2023 – Sep 2024</b>Virginia Beach, VA</div><div>
+  <h3>Support Developer</h3><p class="co">Dealer Inspire <span>(CARS Commerce)</span></p>
+  <p>Advanced technical support for automotive dealership websites built on WordPress, handling escalations from Tier 1.</p>
+  <ul><li>Resolved complex tickets using PHP, JavaScript, SCSS, and Advanced Custom Fields (ACF) in WordPress.</li><li>Managed tickets through Salesforce, meeting or exceeding SLA targets.</li><li>Collaborated with Tier 1 to streamline escalation and knowledge sharing.</li></ul>
+  <p class="tags"><span>WordPress</span><span>PHP</span><span>JavaScript</span><span>SCSS</span><span>ACF</span><span>Salesforce</span></p>
+ </div></article>
+ <article class="job"><div class="when"><b>Feb 2021 – Jan 2023</b>Norfolk, VA</div><div>
+  <h3>Developer</h3><p class="co">Chitra Productions</p>
+  <p>Development team member at a woman-owned Defense Department contractor.</p>
+  <ul><li>Designed and developed a scalable summer internship application using Node.js, Angular, and AWS Amplify for hundreds of thousands of users.</li><li>Contributed to 200+ hours of interactive trainee courses in Adobe Captivate using JavaScript and CSS.</li></ul>
+  <p class="tags"><span>Node.js</span><span>Angular</span><span>AWS Amplify</span><span>JavaScript</span><span>CSS</span><span>Adobe Captivate</span></p>
+ </div></article>
+ <article class="job"><div class="when"><b>Mar 2016 – 2021</b>Virginia Beach, VA</div><div>
+  <h3>Technical Support 1E</h3><p class="co">InMotion Hosting</p>
+  <p>Tier 1 expert in a LAMP hosting environment handling direct inquiries and escalations.</p>
+  <ul><li>Used Linux CLI to troubleshoot website, email, and server issues.</li><li>Supported popular CMS platforms, server configurations, email systems, and DNS.</li><li>Performed WordPress installs, backups, restorations, and complex troubleshooting.</li></ul>
+  <p class="tags"><span>Linux CLI</span><span>LAMP</span><span>WordPress</span><span>DNS</span><span>Email Systems</span><span>cPanel</span></p>
+ </div></article>
+</section>
+
+<section id="skills">
+ <div class="sec-head"><span class="label">Skills</span><span class="n">No. 03</span></div>
+ <h2>The toolkit</h2>
+ <div class="sk"><h4>Languages &amp; Frameworks</h4><div><span>HTML</span><span>CSS / SCSS</span><span>JavaScript</span><span>TypeScript</span><span>PHP</span><span>Angular</span><span>React</span><span>Next.js</span><span>jQuery</span><span>TailwindCSS</span><span>Bootstrap</span><span>Node.js</span></div></div>
+ <div class="sk ai"><h4>AI &amp; Automation</h4><div><span>Claude Code</span><span>Claude Agent SDK</span><span>Multi-Agent Workflows</span><span>Ollama (Local Models)</span><span>OpenAI-Compatible APIs</span><span>Prompt Design</span></div></div>
+ <div class="sk"><h4>Platforms &amp; Infrastructure</h4><div><span>WordPress</span><span>Drupal</span><span>Shopify</span><span>Proprietary CMS</span><span>MySQL</span><span>SQLite</span><span>AWS</span><span>Google Firebase</span><span>Vercel</span><span>Git</span><span>Linux / LAMP</span><span>Windows</span><span>Mac</span></div></div>
+ <div class="sk"><h4>Support Operations</h4><div><span>Salesforce</span><span>Zendesk</span><span>Jira</span><span>Case Review &amp; QA</span><span>Knowledge Base Management</span><span>SLA &amp; Escalation Workflows</span><span>Root-Cause Diagnosis</span><span>Internal Tooling &amp; Docs</span><span>De-escalation</span></div></div>
+</section>
+
+<section id="projects">
+ <div class="sec-head"><span class="label">Projects</span><span class="n">No. 04</span></div>
+ <h2>Selected work</h2>
+ <article class="feat">
+  <span class="status">● Running locally · Private build</span>
+  <h3>AI Headquarters</h3>
+  <p class="sub">Multi-Agent AI Workspace</p>
+  <p class="prose">A personal multi-agent AI workspace I built and run on my own machine. You talk to one primary AI, Atlas, who plans the work, delegates to specialist agents, and reports back. A Virtual Office shows every agent at its desk, animated from the real state of its runs.</p>
+  <figure>
+   <div class="frame"><img src="../public/projects/ai-hq-overview.png" width="1600" height="1000" alt="AI Headquarters dashboard showing the agent overview"></div>
+   <figcaption><b>Fig. 1</b>The AI HQ overview dashboard, running locally.</figcaption>
+  </figure>
+  <div class="job" style="grid-template-columns:1fr;border-top:0;padding:0"><ul style="margin-top:0">
+   <li>Atlas plus seven specialist agents for development, design, research, QA, and docs</li>
+   <li>Agents read and edit files, run commands, and search the web under a permission engine</li>
+   <li>Task board with Kanban, dependencies, milestones, and review loops</li>
+   <li>Works with local models through Ollama, free hosted providers, or Claude</li>
+  </ul>
+  <p class="tags"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Express</span><span>SQLite</span><span>Claude Agent SDK</span><span>Ollama</span></p></div>
+  <p class="note">Not public yet. It runs locally on my machine. Happy to demo it live.</p>
+ </article>
+ <div class="live">
+  <p class="label" style="margin-bottom:6px">Live tools</p>
+  <article class="tool">
+   <h3><a class="ul" href="https://jwt-debugger-inspector.vercel.app/">JWT Debugger &amp; Secret Inspector Pro</a></h3>
+   <a class="go ul" href="https://jwt-debugger-inspector.vercel.app/">Visit ↗</a>
+   <p>100% client-side JWT decoder: inspect header, payload claims, and signature; check iat/exp; verify signature with a secret or public key.</p>
+   <p class="tags"><span>Client-side decoding</span><span>Claims &amp; expiration</span><span>Signature verification</span><span>Sample tokens</span><span>JavaScript · JWT · Vercel</span></p>
+  </article>
+  <article class="tool">
+   <h3><a class="ul" href="https://json-yaml-formatter-pro.vercel.app/">JSON/YAML Formatter &amp; Validator Pro</a></h3>
+   <a class="go ul" href="https://json-yaml-formatter-pro.vercel.app/">Visit ↗</a>
+   <p>Private, client-side JSON/YAML formatter and validator: beautify, minify, JSON⇄YAML, indent options, instant validation.</p>
+   <p class="tags"><span>Format / beautify</span><span>Minify</span><span>JSON ⇄ YAML</span><span>Instant validation</span><span>JavaScript · JSON · YAML · Vercel</span></p>
+  </article>
+ </div>
+</section>
+
+<section id="connect" class="connect">
+ <div class="sec-head"><span class="label">Connect</span><span class="n">No. 05</span></div>
+ <h2>Find me online.</h2>
+ <p>I'm happily employed at DealerOn and not looking, but always glad to connect. Reach out on LinkedIn or take a look at my resume.</p>
+ <div class="btns" style="margin-bottom:56px">
+  <a class="btn solid" href="https://www.linkedin.com/in/brandon-sassin-163090188/">LinkedIn</a>
+  <a class="btn" href="https://github.com/bksassin">GitHub</a>
+  <a class="btn" href="https://www.credly.com/badges/3ba254ad-5d5c-4a03-b6a7-8375c2506258/public_url">Credly</a>
+  <a class="btn" href="#">Resume PDF ↓</a>
+ </div>
+</section>
+<footer><span>© 2026 Brandon Sassin</span><nav><a class="ul" href="#about">About</a><a class="ul" href="#experience">Experience</a><a class="ul" href="#skills">Skills</a><a class="ul" href="#projects">Projects</a><a class="ul" href="#connect">Connect</a></nav></footer>
+</main>
+</div>
+<script>
+(()=>{const l=[...document.querySelectorAll('.nav a')],m=new Map(l.map(a=>[a.hash.slice(1),a]));
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){l.forEach(a=>a.classList.remove('on'));const a=m.get(x.target.id);if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center'})}}}),{rootMargin:'-40% 0px -55% 0px'});
+m.forEach((_,id)=>{const s=document.getElementById(id);s&&o.observe(s)})})();
+</script>
+</body>
+</html>

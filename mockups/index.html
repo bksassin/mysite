@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio mockups: 3 layout/theme options</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0b0d12; color: #e6e8ee; }
+  header { padding: 32px 24px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  header p { color: #9aa3b2; margin: 0; }
+  main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 64px; display: grid; gap: 40px; }
+  section { border: 1px solid #262b36; border-radius: 16px; padding: 20px; background: #10131a; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .head h2 { margin: 0; font-size: 20px; }
+  .head span { color: #9aa3b2; font-size: 14px; }
+  .head a { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+  .head a:hover { text-decoration: underline; }
+  .shots { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; align-items: start; }
+  figure { margin: 0; }
+  figcaption { color: #9aa3b2; font-size: 12px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .08em; }
+  .frame { border: 1px solid #2b313d; border-radius: 10px; overflow: auto; max-height: 820px; background: #000; }
+  .frame img { display: block; width: 100%; height: auto; }
+  @media (max-width: 900px) { .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Portfolio mockups: three layout / theme options</h1>
+  <p>Static HTML mockups built from the real site content. Scroll inside each frame to see the full page, or open the live mockup. The current site is untouched.</p>
+</header>
+<main>
+  <section>
+    <div class="head"><h2>A · Editorial Light</h2><span>Light, typographic, sticky left rail, recruiter-friendly</span><a href="a-editorial-light.html" target="_blank">Open live mockup ↗</a></div>
+    <div class="shots">
+      <figure><figcaption>Desktop · 1440px</figcaption><div class="frame"><img src="shots/a-desktop-full.png" alt="Editorial Light desktop"></div></figure>
+      <figure><figcaption>Mobile · 375px</figcaption><div class="frame"><img src="shots/a-mobile-full.png" alt="Editorial Light mobile"></div></figure>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h2>B · Garage / Motorsport</h2><span>Dark graphite, racing accent, timeline track, mobile bottom tab bar</span><a href="b-garage-motorsport.html" target="_blank">Open live mockup ↗</a></div>
+    <div class="shots">
+      <figure><figcaption>Desktop · 1440px</figcaption><div class="frame"><img src="shots/b-desktop-full.png" alt="Garage Motorsport desktop"></div></figure>
+      <figure><figcaption>Mobile · 375px</figcaption><div class="frame"><img src="shots/b-mobile-full.png" alt="Garage Motorsport mobile"></div></figure>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h2>C · Terminal / Support Console</h2><span>Dark slate app-style, command-prompt hero, ticket-style experience</span><a href="c-terminal-console.html" target="_blank">Open live mockup ↗</a></div>
+    <div class="shots">
+      <figure><figcaption>Desktop · 1440px</figcaption><div class="frame"><img src="shots/c-desktop-full.png" alt="Terminal Console desktop"></div></figure>
+      <figure><figcaption>Mobile · 375px</figcaption><div class="frame"><img src="shots/c-mobile-full.png" alt="Terminal Console mobile"></div></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>

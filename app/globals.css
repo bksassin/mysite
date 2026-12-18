@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Base page colors match the theme root in theme.css so overscroll and the scrollbar track blend in. */
+@layer base {
+  html {
+    background-color: #121417;
+  }
+  body {
+    background-color: #121417;
+    color: #d9dde4;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #121417;
+}
+::-webkit-scrollbar-thumb {
+  background: #31363f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d7ff9;
+}
