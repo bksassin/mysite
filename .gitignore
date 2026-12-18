@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design mockup screenshots (large PNGs, regenerable)
+/mockups/**/*.png
+
+# firebase
+.firebase/
+firebase-debug.log
