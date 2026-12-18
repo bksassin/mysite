@@ -1,12 +1,17 @@
 /* Who Dey floating tiger mascot */
 .garage .whodey {
+  --wd-right: 18px;   /* distance from the viewport edge when fully out */
+  --wd-peek: 26px;    /* how much of the tiger stays visible while peeking */
   position: fixed;
-  right: 18px;
+  right: var(--wd-right);
   bottom: 18px;
   z-index: 45;
   width: 64px;
   height: 64px;
   display: block;
+  /* Peeking: slide most of the head past the right edge (fixed elements never cause scrollbars) */
+  transform: translateX(calc(100% + var(--wd-right) - var(--wd-peek)));
+  transition: transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
   border-radius: 50%;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -122,24 +127,41 @@
   border-color: #fb4f14 transparent transparent transparent;
 }
 
-/* Hover / focus */
+/* Fully out: greeting after the hero scrolls away (.is-out), or hover / focus */
+.garage .whodey.is-out,
+.garage .whodey:hover,
+.garage .whodey:focus-visible {
+  transform: translateX(0);
+}
+/* While peeking, keep an eye on the page */
+.garage .whodey:not(.is-out):not(:hover):not(:focus-visible) .wd-pupil {
+  animation: none;
+  transform: translateX(-1.6px);
+}
+
+/* Greet / hover / focus */
+.garage .whodey.is-out .wd-head,
 .garage .whodey:hover .wd-head,
 .garage .whodey:focus-visible .wd-head {
   transform: rotate(-8deg);
 }
+.garage .whodey.is-out .wd-jaw,
 .garage .whodey:hover .wd-jaw,
 .garage .whodey:focus-visible .wd-jaw {
   transform: scaleY(1);
   opacity: 1;
 }
+.garage .whodey.is-out .wd-grin,
 .garage .whodey:hover .wd-grin,
 .garage .whodey:focus-visible .wd-grin {
   opacity: 0;
 }
+.garage .whodey.is-out .wd-brow,
 .garage .whodey:hover .wd-brow,
 .garage .whodey:focus-visible .wd-brow {
   transform: translateY(-2px);
 }
+.garage .whodey.is-out .whodey-bubble,
 .garage .whodey:hover .whodey-bubble,
 .garage .whodey:focus-visible .whodey-bubble {
   opacity: 1;
@@ -178,7 +200,8 @@
 
 @media (max-width: 720px) {
   .garage .whodey {
-    right: 12px;
+    --wd-right: 12px;
+    --wd-peek: 24px;
     bottom: calc(80px + env(safe-area-inset-bottom));
     width: 56px;
     height: 56px;
@@ -192,6 +215,7 @@
   .garage .whodey .wd-pupil {
     animation: none;
   }
+  .garage .whodey,
   .garage .whodey .wd-head,
   .garage .whodey .wd-jaw,
   .garage .whodey .wd-grin,

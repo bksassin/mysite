@@ -1,17 +1,63 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
 const OL = "#111";
+const GREET_MS = 4200;
 
 /**
  * Floating Bengals-style tiger mascot linking to the Who Dey Tracker app.
  * Original cartoon tiger head drawn as inline SVG; all motion lives in whodey.css.
+ *
+ * Behavior: it peeks in from the right edge (ear and eye showing). The first time
+ * the hero scrolls out of view it slides fully in, grins and says "Who Dey!" for a
+ * few seconds, then slides back to peeking. Hover or keyboard focus brings it out
+ * again (CSS). On touch screens the first tap brings it out instead of navigating.
  */
 export default function WhoDey() {
+  const [out, setOut] = useState(false);
+  const greeted = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  const wave = useCallback((ms: number) => {
+    window.clearTimeout(timer.current);
+    setOut(true);
+    timer.current = window.setTimeout(() => setOut(false), ms);
+  }, []);
+
+  useEffect(() => {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!greeted.current && !e.isIntersecting && e.boundingClientRect.bottom < 0) {
+          greeted.current = true;
+          wave(GREET_MS);
+        }
+      },
+      { threshold: 0 },
+    );
+    io.observe(hero);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer.current);
+    };
+  }, [wave]);
+
   return (
     <a
       href="https://whodey-tracker.web.app/"
       target="_blank"
       rel="noopener noreferrer"
-      className="whodey"
+      className={out ? "whodey is-out" : "whodey"}
       aria-label="Who Dey Tracker, my Bengals game tracker app (opens in a new tab)"
+      onClick={(e) => {
+        // Touch screens have no hover: the first tap brings the tiger out, the second opens the app.
+        if (!out && window.matchMedia("(hover: none)").matches) {
+          e.preventDefault();
+          wave(GREET_MS + 1500);
+        }
+      }}
     >
       <span className="whodey-bubble" aria-hidden="true">
         Who Dey!
