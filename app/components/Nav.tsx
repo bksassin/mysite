@@ -1,15 +1,8 @@
 import type { ReactNode } from "react";
+import Header from "./Header";
+import { sections } from "./links";
 
-export const RESUME_HREF = "/up_3jiih3ht337oa0-BRANDON-SASSIN-Resume.pdf";
-export const RESUME_NAME = "Brandon-Sassin-Resume.pdf";
-
-export const sections = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#connect", label: "Connect" },
-];
+export { RESUME_HREF, RESUME_NAME, sections } from "./links";
 
 const tabIcons: Record<string, ReactNode> = {
   "#about": (
@@ -39,26 +32,7 @@ const tabIcons: Record<string, ReactNode> = {
 export default function Nav() {
   return (
     <>
-      <header className="nav">
-        <div className="wrap">
-          <a href="#top" className="logo" aria-label="Brandon Sassin, back to top">
-            <b>BS</b>
-          </a>
-          <nav className="links">
-            {sections.map((s) => (
-              <a key={s.href} href={s.href}>
-                {s.label}
-              </a>
-            ))}
-          </nav>
-          <a href={RESUME_HREF} download={RESUME_NAME} className="btn red resume" aria-label="Download resume (PDF)">
-            <svg className="resume-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-            </svg>
-            <span>Resume</span>
-          </a>
-        </div>
-      </header>
+      <Header />
 
       <nav className="tabbar" aria-label="Sections">
         {sections.map((s) => (

@@ -1,4 +1,4 @@
-import { RESUME_HREF, RESUME_NAME, sections } from "./Nav";
+import { RESUME_HREF, RESUME_NAME, sections } from "./links";
 
 export default function Footer() {
   return (

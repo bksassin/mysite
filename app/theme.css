@@ -46,7 +46,7 @@
 .garage .links a { font: 600 14px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); transition: color .2s }
 .garage .links a:hover { color: #fff }
 .garage .nav .btn { padding: 10px 16px; font-size: 13px }
-.garage .resume-ico { display: none; width: 16px; height: 16px }
+.garage .mbtn, .garage .mmenu, .garage .mscrim { display: none }
 
 /* HERO */
 .garage .hero { padding: 96px 0 110px; overflow: hidden; background: radial-gradient(ellipse at 80% 20%, rgba(var(--accent-rgb),.12), transparent 55%), var(--brushed), var(--bg) }
@@ -176,15 +176,27 @@
   .garage { font-size: 16px; padding-bottom: 76px }
   .garage [id] { scroll-margin-top: 62px }
   .garage .wrap { padding: 0 20px }
-  .garage .nav .wrap { height: 56px; gap: 12px }
-  .garage .logo b { width: 34px; height: 32px; font-size: 16px }
-  .garage .links { flex: 1; min-width: 0; gap: 11px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch }
-  .garage .links::-webkit-scrollbar { display: none }
-  .garage .links a { font-size: 11px; letter-spacing: .05em; white-space: nowrap }
-  /* Resume collapses to an icon so the five links fit beside the BS mark */
-  .garage .nav .resume { padding: 8px 9px; flex: none }
-  .garage .nav .resume span { display: none }
-  .garage .nav .resume .resume-ico { display: block }
+  .garage .nav .wrap { height: 56px }
+  .garage .links, .garage .nav .resume { display: none }
+  /* Hamburger + dropdown */
+  .garage .mbtn { display: block; position: relative; width: 42px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: #fff; cursor: pointer }
+  .garage .mbtn span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .2s, top .25s }
+  .garage .mbtn span:nth-child(1) { top: 12px }
+  .garage .mbtn span:nth-child(2) { top: 19px }
+  .garage .mbtn span:nth-child(3) { top: 26px }
+  .garage .mbtn[aria-expanded="true"] span:nth-child(1) { top: 19px; transform: rotate(45deg) }
+  .garage .mbtn[aria-expanded="true"] span:nth-child(2) { opacity: 0 }
+  .garage .mbtn[aria-expanded="true"] span:nth-child(3) { top: 19px; transform: rotate(-45deg) }
+  .garage .mscrim { display: block; position: fixed; inset: 56px 0 0; z-index: 48; border: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s }
+  .garage .mscrim.open { opacity: 1; pointer-events: auto }
+  .garage .mmenu { display: block; position: fixed; left: 0; right: 0; top: 56px; z-index: 49; padding: 4px 20px 18px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 20px 40px rgba(0,0,0,.4); opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .2s, transform .25s cubic-bezier(.2,.7,.2,1) }
+  .garage .mmenu.open { opacity: 1; transform: none; pointer-events: auto }
+  .garage .mmenu .item { display: flex; align-items: center; justify-content: space-between; padding: 15px 2px; border-bottom: 1px solid var(--line); font: 700 18px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--text) }
+  .garage .mmenu .item:active { color: var(--accent) }
+  .garage .mmenu .item small { font: 600 11px/1 var(--mono); letter-spacing: .1em; color: var(--dim) }
+  .garage .mmenu .btn { width: 100%; justify-content: center; margin-top: 16px }
+  /* Hero: three CTAs, the primary on its own row */
+  .garage .cta .btn:first-child { flex-basis: 100% }
   .garage section { padding: 48px 0 }
   .garage .alt { padding: 68px 0; clip-path: polygon(0 18px, 100% 0, 100% calc(100% - 18px), 0 100%) }
   .garage h2 { margin-bottom: 20px }
@@ -200,10 +212,11 @@
   .garage .cta .btn { flex: 1; justify-content: center }
   .garage .otc { margin-top: 44px }
   .garage .otc-head h3 { font-size: 32px }
-  .garage .shift { width: 100%; justify-content: space-between; padding: 4px }
-  .garage .shift span { padding: 8px 6px; font-size: 11px; letter-spacing: .04em; gap: 5px }
-  .garage .shift span i { width: 18px; height: 18px; font-size: 10px }
-  .garage .shift svg { width: 12px }
+  /* Career path stacks vertically on phones; the arrows between steps are dropped */
+  .garage .shift { width: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 5px; border-radius: 16px }
+  .garage .shift span { padding: 10px 12px; font-size: 12px; letter-spacing: .08em; gap: 10px; border-radius: 11px }
+  .garage .shift span i { width: 20px; height: 20px; font-size: 10px }
+  .garage .shift svg { display: none }
   .garage .road { font-size: 11px; letter-spacing: .04em }
   .garage .track { padding-left: 0 }
   .garage .track::before { display: none }

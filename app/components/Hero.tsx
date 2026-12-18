@@ -1,3 +1,4 @@
+import { RESUME_HREF, RESUME_NAME } from "./links";
 const LINKEDIN = "https://www.linkedin.com/in/brandon-sassin-163090188/";
 
 const gauges = [
@@ -19,8 +20,7 @@ export default function Hero() {
         <p className="tagline">Support Engineer &amp; Developer</p>
         <p className="sub">
           10+ years of technical support and web development across SaaS platforms, proprietary CMS solutions, and
-          customer-facing web technologies. Based in Chesapeake, VA, born and raised in Virginia Beach. On the side, I
-          build with AI.
+          customer-facing web technologies. Based in Chesapeake, VA, born and raised in Virginia Beach. I also build apps of my own.
         </p>
         <div className="cta">
           <a href="#projects" className="btn red">
@@ -31,6 +31,12 @@ export default function Hero() {
           </a>
           <a href={LINKEDIN} className="btn" target="_blank" rel="noopener noreferrer">
             LinkedIn
+          </a>
+          <a href={RESUME_HREF} download={RESUME_NAME} className="btn">
+            Resume
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
           </a>
         </div>
         <div className="gauges">
